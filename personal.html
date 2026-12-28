@@ -46,6 +46,8 @@ textarea{min-height:84px;resize:vertical}
 .btn-cancel{background:var(--card);border:1px solid var(--line);color:var(--ink-soft);padding:.85rem 1.1rem}
 .docimg{max-width:110px;border-radius:10px;border:1px solid var(--line);display:block;margin-top:.4rem}
 .docimg.big{max-width:100%}
+.aviso{border-radius:12px;padding:.8rem 1rem;margin-top:1rem;font-weight:600;font-size:.95rem;background:var(--amberp);color:var(--amber);border:1px solid var(--line)}
+.aviso.hoy{background:var(--greenp);color:var(--green)}
 .checkline{display:flex;gap:.7rem;align-items:flex-start}
 .checkline input[type=checkbox]{width:26px;height:26px;flex-shrink:0;margin-top:.15rem;accent-color:var(--navy)}
 .done .t{text-decoration:line-through;color:var(--ink-muted)}
@@ -57,6 +59,7 @@ footer{text-align:center;font-family:'DM Serif Display',Georgia,serif;font-style
 <div class="kicker">Francisco Cab · Personal</div><h1><em>Personal</em></h1><p class="sub">Lo suyo, aparte de los negocios: pagos, carros, documentos, notas, fechas y salud. Todo nace en blanco; usted lo llena.</p>
 <nav aria-label="Francisco Cab"><a href="index.html">Inicio</a><a href="negocios.html">Negocios</a><a href="calendario-francisco.html">Casa</a><a href="personal.html" class="activo">Personal</a></nav>
 <p class="sync" id="sync">Guardado ✓</p></header>
+<div id="avisos"></div>
 
 <section class="mod" id="mod-pagos"><h2>Mis <em>pagos</em></h2><p class="modhint">Sus vencimientos personales: tarjetas, servicios, seguros.</p><div class="list"></div><button class="btn-add" data-add="pagos">+ Agregar pago</button><form class="modform"></form></section>
 
@@ -70,6 +73,8 @@ footer{text-align:center;font-family:'DM Serif Display',Georgia,serif;font-style
 
 <section class="mod" id="mod-salud"><h2><em>Salud</em></h2><p class="modhint">Citas médicas y recordatorios sencillos.</p><div class="list"></div><button class="btn-add" data-add="salud">+ Agregar cita o recordatorio</button><form class="modform"></form></section>
 
+<section class="mod" id="mod-medicos"><h2>Directorio <em>médico</em></h2><p class="modhint">Sus médicos: especialidad, teléfono y dirección, a la mano.</p><div class="list"></div><button class="btn-add" data-add="medicos">+ Agregar médico</button><form class="modform"></form></section>
+
 <section class="mod" id="mod-lista"><h2>Mi <em>lista</em></h2><p class="modhint">Compras y pendientes personales sueltos.</p><div class="list"></div><button class="btn-add" data-add="lista">+ Agregar a la lista</button><form class="modform"></form></section>
 
 <footer>Francisco <em>Cab</em></footer></div>
@@ -78,7 +83,7 @@ footer{text-align:center;font-family:'DM Serif Display',Georgia,serif;font-style
 'use strict';
 const DB='https://mi-horario-3746e-default-rtdb.firebaseio.com/app-francisco-personal/state.json';
 const KEY='francisco_personal_v1';
-const KEYS=['pagos','carros','documentos','notas','fechas','salud','lista'];
+const KEYS=['pagos','carros','documentos','notas','fechas','salud','medicos','lista'];
 /* MODO_OFFLINE apagado por orden del usuario (23 dic 2026): la app queda SIEMPRE EN LINEA.
    El estado inicial NO se lee del respaldo local: se arranca en blanco y pull() lo llena
    del nodo compartido en vivo. El respaldo se sigue escribiendo (changed/pull) pero ya no
@@ -99,7 +104,28 @@ function hoy(){const d=new Date();d.setHours(0,0,0,0);return d}
 function diasHasta(f){const d=parseISO(f);if(!d)return null;return Math.round((d-hoy())/86400000)}
 function badgeFecha(f){const n=diasHasta(f);if(n===null)return'';if(n<0)return '<span class="chip bad">Vencido hace '+(-n)+' d</span>';if(n===0)return '<span class="chip warn">Vence hoy</span>';if(n<=7)return '<span class="chip warn">En '+n+' d</span>';return '<span class="chip ok">En '+n+' d</span>'}
 function fmtFecha(f){const d=parseISO(f);if(!d)return'';return d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}
-
+/* Fechas anuales (cumpleaños / aniversarios): edad cumplida hoy y dias que faltan
+   para la PROXIMA ocurrencia. Nunca dias desde el nacimiento. */
+function esAnual(it){return /cumple|aniversario/i.test((it&&it.evento)||'')}
+function infoAnual(it){
+ const nac=parseISO(it.fecha);if(!nac)return null;const h=hoy();
+ let edad=h.getFullYear()-nac.getFullYear();
+ const dm=h.getMonth()-nac.getMonth();
+ if(dm<0||(dm===0&&h.getDate()<nac.getDate()))edad--;
+ let prox=new Date(h.getFullYear(),nac.getMonth(),nac.getDate());
+ if(prox<h)prox=new Date(h.getFullYear()+1,nac.getMonth(),nac.getDate());
+ return{edad:edad,cumple:prox.getFullYear()-nac.getFullYear(),faltan:Math.round((prox-h)/86400000),prox:prox};
+}
+function etiquetaFecha(it){return esc(it.evento)+(it.persona?' de '+esc(it.persona):'')}
+function renderAvisos(){
+ const host=$('avisos');if(!host)return;let h='';
+ (state.fechas||[]).forEach(it=>{
+  if(!esAnual(it))return;const inf=infoAnual(it);if(!inf)return;
+  if(inf.faltan===0)h+='<div class="aviso hoy">🎉 ¡Hoy es '+etiquetaFecha(it)+'! Cumple '+inf.cumple+' años.</div>';
+  else if([15,7,5,3,1].indexOf(inf.faltan)>=0)h+='<div class="aviso">⏰ Faltan '+inf.faltan+' días para '+etiquetaFecha(it)+' ('+fmtFecha(iso(inf.prox))+').</div>';
+ });
+ host.innerHTML=h;
+}
 const MODS={
  pagos:{fields:[
    {k:'concepto',l:'Concepto',t:'text',req:1,ph:'Ej: Tarjeta, luz, seguro…'},
@@ -130,13 +156,32 @@ const MODS={
    {k:'evento',l:'Evento',t:'text',req:1,ph:'Ej: Cumpleaños, aniversario…'},
    {k:'persona',l:'Persona',t:'text'},
    {k:'fecha',l:'Fecha',t:'date',req:1}],
-  html:it=>'<div class="t">'+esc(it.evento)+(it.persona?' · '+esc(it.persona):'')+badgeFecha(it.fecha)+'</div><div class="d">'+fmtFecha(it.fecha)+'</div>'},
+  html:it=>{
+   const head='<div class="t">'+esc(it.evento)+(it.persona?' · '+esc(it.persona):'');
+   if(esAnual(it)){const inf=infoAnual(it);
+    if(inf){const verbo=/cumple/i.test(it.evento||'')?'Cumple':'Se cumplen';
+     return head+'</div><div class="d">Edad: '+inf.edad+' años · '+(inf.faltan===0?'¡Hoy! '+verbo+' '+inf.cumple+' años':'Faltan '+inf.faltan+' días · '+verbo+' '+inf.cumple+' años el '+fmtFecha(iso(inf.prox)))+'</div>'}}
+   return head+badgeFecha(it.fecha)+'</div><div class="d">'+fmtFecha(it.fecha)+'</div>'} },
  salud:{fields:[
    {k:'tipo',l:'Tipo',t:'select',opts:['Cita','Recordatorio']},
    {k:'texto',l:'Motivo / recordatorio',t:'text',req:1},
    {k:'fecha',l:'Fecha',t:'date'},
-   {k:'hora',l:'Hora',t:'time'}],
-  html:it=>'<div class="t">'+esc(it.tipo||'Cita')+': '+esc(it.texto)+(it.fecha?badgeFecha(it.fecha):'')+'</div>'+((it.fecha||it.hora)?'<div class="d">'+(it.fecha?fmtFecha(it.fecha):'')+(it.hora?' · '+esc(it.hora):'')+'</div>':'')},
+   {k:'hora',l:'Hora',t:'time'},
+   {k:'fotoReceta',l:'Foto de la receta',t:'file',max:1000},
+   {k:'fotoMed',l:'Foto del medicamento',t:'file',max:1000}],
+  html:it=>'<div class="t">'+esc(it.tipo||'Cita')+': '+esc(it.texto)+(it.fecha?badgeFecha(it.fecha):'')+'</div>'+((it.fecha||it.hora)?'<div class="d">'+(it.fecha?fmtFecha(it.fecha):'')+(it.hora?' · '+esc(it.hora):'')+'</div>':'')
+   +(it.fotoReceta?'<div class="d">Receta</div><img class="docimg" src="'+it.fotoReceta+'" alt="Foto de la receta" data-act="zoom" data-mod="salud" data-id="'+it.id+'">':'')
+   +(it.fotoMed?'<div class="d">Medicamento</div><img class="docimg" src="'+it.fotoMed+'" alt="Foto del medicamento" data-act="zoom" data-mod="salud" data-id="'+it.id+'">':'')},
+ medicos:{fields:[
+   {k:'nombre',l:'Nombre',t:'text',req:1},
+   {k:'especialidad',l:'Especialidad',t:'text'},
+   {k:'telefono',l:'Teléfono',t:'tel'},
+   {k:'direccion',l:'Dirección',t:'text'},
+   {k:'notas',l:'Notas',t:'textarea'}],
+  html:it=>'<div class="t">'+esc(it.nombre)+(it.especialidad?' · '+esc(it.especialidad):'')+'</div>'
+   +(it.telefono?'<div class="d">Tel: '+esc(it.telefono)+'</div>':'')
+   +(it.direccion?'<div class="d">'+esc(it.direccion)+'</div>':'')
+   +(it.notas?'<div class="d">'+esc(it.notas)+'</div>':'')},
  lista:{fields:[
    {k:'texto',l:'Compra o pendiente',t:'text',req:1}],
   html:it=>'<div class="checkline"><input type="checkbox" data-act="toggle" data-mod="lista" data-id="'+it.id+'"'+(it.hecho?' checked':'')+'><div class="'+(it.hecho?'done':'')+'"><span class="t">'+esc(it.texto)+'</span></div></div>',noedit:0}
@@ -173,19 +218,22 @@ function saveForm(mk){
   else state[mk].push(Object.assign({id:uid()},data,nuevo));
   editing[mk]=null;closeForm(mk);changed();
  };
- if(mk==='documentos'){
-  const fileEl=$('f-documentos-foto');
-  if(fileEl&&fileEl.files&&fileEl.files[0]){comprimir(fileEl.files[0]).then(src=>done(src?{foto:src}:{}))}
-  else done({});
+ const fileFields=cfg.fields.filter(f=>f.t==='file');
+ if(fileFields.length){
+  const jobs=fileFields.map(f=>{
+   const el=$('f-'+mk+'-'+f.k);const file=el&&el.files&&el.files[0];
+   if(!file)return Promise.resolve({});
+   return comprimir(file,f.max||800).then(src=>{const o={};if(src)o[f.k]=src;return o});
+  });
+  Promise.all(jobs).then(parts=>done(Object.assign.apply(null,[{}].concat(parts))));
  } else done({});
 }
-function comprimir(file){return new Promise(res=>{const url=URL.createObjectURL(file);const img=new Image();
- img.onload=()=>{const max=800;const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.82))};
+function comprimir(file,maxPx){return new Promise(res=>{const url=URL.createObjectURL(file);const img=new Image();
+ img.onload=()=>{const max=maxPx||800;const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.82))};
  img.onerror=()=>{URL.revokeObjectURL(url);res(null)};img.src=url})}
 function openForm(mk,it){
  const form=document.querySelector('#mod-'+mk+' form');form.classList.add('open');
- MODS[mk].fields.forEach(f=>{if(f.t==='file')return;const el=$('f-'+mk+'-'+f.k);if(el)el.value=it?(it[f.k]==null?'':it[f.k]):''});
- const fe=$('f-'+mk+'-foto');if(fe)fe.value='';
+ MODS[mk].fields.forEach(f=>{const el=$('f-'+mk+'-'+f.k);if(!el)return;if(f.t==='file'){el.value='';return}el.value=it?(it[f.k]==null?'':it[f.k]):''});
  editing[mk]=it?it.id:null;
 }
 function closeForm(mk){const form=document.querySelector('#mod-'+mk+' form');form.classList.remove('open');editing[mk]=null}
@@ -201,6 +249,7 @@ function render(){
    +'<button class="btn-mini" data-act="edit" data-mod="'+mk+'" data-id="'+it.id+'">Editar</button>'
    +'<button class="btn-danger" data-act="del" data-mod="'+mk+'" data-id="'+it.id+'">Quitar</button></div></div>').join('');
  });
+ renderAvisos();
 }
 function avanzarPago(it){
  if(it.periodo&&it.periodo!=='Único'){
@@ -236,6 +285,7 @@ async function pull(){
   else if(!remote){push()}
   $('sync').textContent='Guardado ✓ · sincronizado'}catch(e){$('sync').textContent='Sin conexión · guardado en este aparato'}}
 buildForms();render();pull();setInterval(pull,12000);
+setInterval(renderAvisos,60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dirty)push()}else pull()});
 addEventListener('pagehide',()=>{if(dirty)push()});
 </script><script>addEventListener('online',function(){try{push()}catch(e){}try{pull()}catch(e){}});</script></body></html>
