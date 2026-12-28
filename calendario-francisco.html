@@ -526,6 +526,46 @@
   .btn-cinta-x{background:transparent;border:none;color:#F5EDE0;font-size:17px;cursor:pointer;flex:none;min-height:40px;width:40px;padding:0}
   .aviso-fijable{cursor:pointer;border-radius:12px}
   .aviso-fijable:active{background:var(--crema)}
+  /* ---------- Salud: medicamentos y directorio medico (motor de casa.html) ---------- */
+  .vista-salud .salud-sync{font-size:13px;color:var(--gris);margin:2px 0 10px}
+  .vista-salud .modhint{font-size:14px;color:var(--gris);margin:4px 0 8px}
+  .vista-salud h2{font-size:20px;margin-bottom:2px}
+  .vista-salud .empty{font-size:15px;color:var(--gris);padding:6px 0}
+  .vista-salud .item{display:block;border-top:1px solid var(--borde);padding:12px 0}
+  .vista-salud .item:first-of-type{border-top:none}
+  .vista-salud .item .t{font-weight:bold;font-size:16px;color:var(--tinta)}
+  .vista-salud .item .d{font-size:14px;color:var(--gris);white-space:pre-wrap}
+  .vista-salud .item .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .vista-salud .chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .vista-salud .chip.ok{background:var(--verde-claro);color:var(--verde)}
+  .vista-salud .chip.warn{background:var(--cafe-claro);color:var(--cafe)}
+  .vista-salud .chip.bad{background:var(--rojo-claro);color:var(--rojo)}
+  .vista-salud button{font:inherit;cursor:pointer}
+  .vista-salud .btn-add{background:var(--marino-claro);color:var(--marino);border:none;border-radius:999px;width:100%;padding:13px;font-size:16px;font-weight:700;margin-top:10px}
+  .vista-salud .btn-mini{background:var(--marino-claro);color:var(--marino);border:none;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+  .vista-salud .btn-danger{background:var(--rojo-claro);color:var(--rojo);border:none;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+  .vista-salud .btn-ok{background:var(--verde-claro);color:var(--verde);border:none;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+  .vista-salud form.modform{display:none;margin-top:10px;border-top:1.5px dashed var(--borde);padding-top:6px}
+  .vista-salud form.modform.open{display:block}
+  .vista-salud label{font-size:12px;font-weight:800;color:var(--gris);display:block;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+  .vista-salud input,.vista-salud textarea{width:100%;font:inherit;font-size:16px;padding:11px;border:1.5px solid var(--borde);border-radius:12px;background:#fff;color:var(--tinta)}
+  .vista-salud textarea{min-height:84px;resize:vertical}
+  .vista-salud .formacts{display:flex;gap:8px;margin-top:14px}
+  .vista-salud .btn-save{background:var(--marino);color:#fff;border:none;border-radius:999px;flex:1;padding:13px;font-size:16px;font-weight:700}
+  .vista-salud .btn-cancel{background:var(--papel);border:1.5px solid var(--borde);color:var(--gris);border-radius:999px;padding:13px 18px;font-weight:700}
+  .vista-salud .persona-row{display:flex;gap:8px;align-items:stretch}
+  .vista-salud .persona-row input{flex:1}
+  .vista-salud .persona-row button{flex:none}
+  .vista-salud .aviso{border-radius:14px;padding:12px 14px;margin:0 0 12px;font-weight:600;font-size:15px;background:var(--cafe-claro);color:var(--cafe);border:1.5px solid var(--borde)}
+  .vista-salud .aviso.bad{background:var(--rojo-claro);color:var(--rojo)}
+  .vista-salud .dia{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--marino);margin:14px 0 2px}
+  .vista-salud .dia:first-child{margin-top:2px}
+  .vista-salud .toma{display:flex;align-items:center;gap:10px;border-top:1px solid var(--borde);padding:9px 0}
+  .vista-salud .toma .hora{font-weight:800;font-variant-numeric:tabular-nums;min-width:54px}
+  .vista-salud .toma .det{flex:1;min-width:0;font-size:15px}
+  .vista-salud .toma .det .sub2{font-size:13px;color:var(--gris)}
+  .vista-salud .toma.atrasada .hora,.vista-salud .toma.atrasada .det{color:var(--rojo)}
+  .vista-salud .toma.tomada .det{color:var(--gris)}
 </style>
 <script src="modo-obra.js"></script>
 </head>
@@ -577,7 +617,8 @@ var P = {
   foco:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
   nota:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
   externo:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>',
-  repetir:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'
+  repetir:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  salud:'<path d="M12 3l7 3v5c0 4.6-3 7.7-7 9.2C8 18.7 5 15.6 5 11V6z"/><path d="M12 8v6M9 11h6"/>'
 };
 function icon(n, s){ s = s || 20;
   return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>';
@@ -821,7 +862,7 @@ function chipGastos(){
 }
 function renderBarra(){
   var ab = pendientesAbiertos();
-  var tabs = [['hoy','casa','Hoy'],['calendario','calendario','Calendario'],['pendientes','lista','Pendientes'],['tareas','tareas','Tareas'],['links','enlace','Links'],['compras','carrito','Compras'],['gastos','billetera','Gastos'],['ideas','foco','Ideas'],['notas','nota','Notas']];
+  var tabs = [['hoy','casa','Hoy'],['calendario','calendario','Calendario'],['pendientes','lista','Pendientes'],['tareas','tareas','Tareas'],['links','enlace','Links'],['compras','carrito','Compras'],['gastos','billetera','Gastos'],['ideas','foco','Ideas'],['notas','nota','Notas'],['salud','salud','Salud']];
   document.getElementById('tabs').innerHTML = tabs.map(function(t){
     var badge = t[0]==='pendientes' && ab.length ? '<span class="badge">'+ab.length+'</span>' : '';
     return '<button class="'+(S.tab===t[0]?'activo':'')+'" data-action="ir" data-tab="'+t[0]+'">'+icon(t[1],21)+t[2]+badge+'</button>';
@@ -1494,10 +1535,32 @@ function renderNotas(){
   return html + '</section>';
 }
 
+/* ---------- Pestaña SALUD: medicamentos + directorio medico ---------- */
+function renderSalud(){
+  return '<h1>Salud</h1><p class="fecha-hoy">Los medicamentos de la casa, con su calendario de tomas, y el directorio médico.</p>'
+  + '<div class="vista-salud">'
+  + '<p class="salud-sync" id="sync">Guardado ✓</p>'
+  + '<div id="avisos"></div>'
+  + '<section class="tarjeta"><h2>Tratamientos</h2><p class="modhint">Cada tratamiento lleva su propio calendario de tomas y su persona: usted dice el medicamento, cada cuántas horas y por cuántos días, y aquí se calcula solo el calendario completo. Cada toma se marca cuando se toma.</p><div id="lista-trat"></div><button class="btn-add" id="btn-add" type="button">+ Agregar tratamiento</button>'
+  + '<form class="modform" id="form-trat">'
+  + '<label for="f-medicamento">Medicamento</label><input id="f-medicamento" type="text" placeholder="Ej: Paracetamol 500 mg">'
+  + '<label for="f-persona">¿Quién lo toma?</label><div class="persona-row"><input id="f-persona" type="text" placeholder="Nombre de quien lo toma"><button type="button" class="btn-mini" id="btn-hijo">Hijo</button></div>'
+  + '<label for="f-dosis">Dosis</label><input id="f-dosis" type="text" placeholder="Ej: 1 tableta">'
+  + '<label for="f-cada">Cada cuántas horas</label><input id="f-cada" type="number" inputmode="numeric" min="1" step="any" placeholder="Ej: 8">'
+  + '<label for="f-dias">Por cuántos días</label><input id="f-dias" type="number" inputmode="numeric" min="1" step="any" placeholder="Ej: 3">'
+  + '<label for="f-primera">Primera toma (día y hora)</label><input id="f-primera" type="datetime-local">'
+  + '<div class="formacts"><button type="submit" class="btn-save">Guardar</button><button type="button" class="btn-cancel" id="btn-cancel">Cancelar</button></div>'
+  + '</form></section>'
+  + '<div id="calendarios"></div>'
+  + '<section class="tarjeta" id="mod-medicos"><h2>Directorio médico</h2><p class="modhint">Sus médicos: especialidad, teléfono y dirección, a la mano. Es el mismo directorio de Personal y de Casa: lo que agregue aquí se ve allá, y al revés.</p><div class="list"></div><button class="btn-add" type="button" data-add="medicos">+ Agregar médico</button><form class="modform"></form></section>'
+  + '<p class="salud-sync" id="syncDir">Directorio · Guardado ✓</p>'
+  + '</div>';
+}
+
 /* ---------- Render y acciones ---------- */
 function render(){
   renderBarra();
-  var vistas = {hoy:renderHoy, calendario:renderCalendario, pendientes:renderPendientes, tareas:renderTareas, links:renderLinks, compras:renderCompras, gastos:renderGastos, ideas:renderIdeas, notas:renderNotas};
+  var vistas = {hoy:renderHoy, calendario:renderCalendario, pendientes:renderPendientes, tareas:renderTareas, links:renderLinks, compras:renderCompras, gastos:renderGastos, ideas:renderIdeas, notas:renderNotas, salud:renderSalud};
   document.getElementById('contenido').innerHTML = vistas[S.tab]();
 }
 var toastTimer = null;
@@ -2352,5 +2415,296 @@ window.addEventListener('pagehide', function(){
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) bajarDatos(false); });
 })();
 </script>
-<script>addEventListener('online',function(){try{programarGuardado()}catch(e){}try{bajarDatos(false)}catch(e){}});</script></body>
+<script>addEventListener('online',function(){try{programarGuardado()}catch(e){}try{bajarDatos(false)}catch(e){}});</script><script>
+/* ================= SALUD: medicamentos + directorio medico =================
+   La misma seccion de la pestaña Medicamentos de Casa (casa.html), aqui como
+   seccion del menu Secciones. El control de medicamentos lee y escribe el
+   MISMO nodo medicamentos-casa/state, y el directorio medico el MISMO estado
+   app-francisco-personal/state (llave medicos), con el mismo patron de sync
+   de personal.html: estado completo, updatedAt, sin pisar mientras se edita.
+   Sin nodos nuevos ni datos duplicados: lo de Casa y Personal se ve aqui. */
+window.SaludMod = (function(){
+'use strict';
+var DB='https://mi-horario-3746e-default-rtdb.firebaseio.com/medicamentos-casa/state.json';
+var KEY='francisco_medicamentos_v1';
+var DBP='https://mi-horario-3746e-default-rtdb.firebaseio.com/app-francisco-personal/state.json';
+var KEYP='francisco_personal_v1';
+var KEYSP=['pagos','carros','documentos','notas','fechas','salud','medicos','lista'];
+var state={tratamientos:[],updatedAt:0};
+var dirty=false,saveTimer=null,editingId=null,tratAbierto=false,mListo=false;
+var pstate={}; KEYSP.forEach(function(k){pstate[k]=[]}); pstate.updatedAt=0;
+var pdirty=false,psaveTimer=null,editingMed=null,medAbierto=false,pListo=false;
+var borrador={};
+var iniciado=false;
+function $(id){return document.getElementById(id)}
+function escS(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function uidp(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function pad(n){return String(n).padStart(2,'0')}
+function parseDT(s){if(!s)return null;var p=String(s).split('T');if(p.length<2)return null;var a=p[0].split('-').map(Number);var b=p[1].split(':').map(Number);if(!a[0]||!a[1]||!a[2])return null;return new Date(a[0],a[1]-1,a[2],b[0]||0,b[1]||0)}
+function fmtDiaS(d){return d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}
+function fmtFechaCorta(d){return d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}
+function fmtHoraS(d){return pad(d.getHours())+':'+pad(d.getMinutes())}
+function generarTomas(tr){
+ var ini=parseDT(tr.primera);if(!ini)return[];
+ var cada=parseFloat(tr.cadaHoras),dias=parseFloat(tr.dias);
+ if(!(cada>0)||!(dias>0))return[];
+ var total=Math.ceil((dias*24)/cada-1e-9);
+ var out=[];
+ for(var k=0;k<total;k++)out.push(new Date(ini.getTime()+k*cada*3600000));
+ return out;
+}
+function tomadasCount(tr,tomas){var n=0;tomas.forEach(function(t,k){if(tr.tomas&&tr.tomas[k])n++});return n}
+function renderTrat(){
+ var host=$('lista-trat');if(!host)return;
+ if(!state.tratamientos.length){host.innerHTML='<p class="empty">Todavía no hay tratamientos.</p>'}
+ else host.innerHTML=state.tratamientos.map(function(tr){
+  var tomas=generarTomas(tr),n=tomas.length,hechas=tomadasCount(tr,tomas);
+  var ultima=n?tomas[n-1]:null;
+  var chip=hechas>=n&&n>0?'<span class="chip ok">Terminado</span>':'<span class="chip warn">En curso</span>';
+  return '<div class="item"><div class="t">'+escS(tr.medicamento)+chip+'</div>'
+   +'<div class="d">'+escS(tr.persona||'')+(tr.persona?' · ':'')+escS(tr.dosis||'')+'</div>'
+   +'<div class="d">Cada '+escS(tr.cadaHoras)+' h por '+escS(tr.dias)+' días · '+n+' tomas · van '+hechas+' tomadas</div>'
+   +(ultima?'<div class="d">Primera: '+fmtFechaCorta(tomas[0])+' '+fmtHoraS(tomas[0])+' · Última: '+fmtFechaCorta(ultima)+' '+fmtHoraS(ultima)+'</div>':'')
+   +'<div class="acts"><button type="button" class="btn-mini" data-act="edit" data-id="'+tr.id+'">Editar</button>'
+   +'<button type="button" class="btn-danger" data-act="del" data-id="'+tr.id+'">Quitar</button></div></div>';
+ }).join('');
+ renderCalendarios();
+ renderAvisos();
+}
+function renderCalendarios(){
+ var host=$('calendarios');if(!host)return;var now=new Date();var h='';
+ state.tratamientos.forEach(function(tr){
+  var tomas=generarTomas(tr);if(!tomas.length)return;
+  var sigIdx=-1;
+  tomas.forEach(function(t,k){if(sigIdx<0&&!(tr.tomas&&tr.tomas[k])&&t>=now)sigIdx=k});
+  h+='<section class="tarjeta"><h2>'+escS(tr.medicamento)+'</h2><p class="modhint">'+escS(tr.persona||'')+(tr.persona?' · ':'')+escS(tr.dosis||'')+' · cada '+escS(tr.cadaHoras)+' h</p>';
+  var diaActual='';
+  tomas.forEach(function(t,k){
+   var dia=fmtDiaS(t);
+   if(dia!==diaActual){diaActual=dia;h+='<div class="dia">'+escS(dia)+'</div>'}
+   var marca=tr.tomas&&tr.tomas[k]?new Date(tr.tomas[k]):null;
+   var atrasada=!marca&&t<now;
+   var cls=marca?'toma tomada':atrasada?'toma atrasada':'toma';
+   var estado,boton;
+   if(marca){estado='<span class="chip ok">Tomada '+fmtHoraS(marca)+'</span>';boton='<button type="button" class="btn-mini" data-act="desmarcar" data-tr="'+tr.id+'" data-k="'+k+'">Deshacer</button>'}
+   else if(atrasada){estado='<span class="chip bad">Atrasada</span>';boton='<button type="button" class="btn-ok" data-act="marcar" data-tr="'+tr.id+'" data-k="'+k+'">✓ Tomada</button>'}
+   else{estado=k===sigIdx?'<span class="chip warn">Siguiente</span>':'';boton='<button type="button" class="btn-ok" data-act="marcar" data-tr="'+tr.id+'" data-k="'+k+'">✓ Tomada</button>'}
+   h+='<div class="'+cls+'"><div class="hora">'+fmtHoraS(t)+'</div><div class="det">'+escS(tr.dosis||'')+(tr.persona?'<div class="sub2">'+escS(tr.persona)+'</div>':'')+'</div>'+estado+boton+'</div>';
+  });
+  h+='</section>';
+ });
+ host.innerHTML=h;
+}
+function renderAvisos(){
+ var host=$('avisos');if(!host)return;var now=new Date();var h='';
+ var atrasadas=[],porVencer=[];
+ state.tratamientos.forEach(function(tr){
+  generarTomas(tr).forEach(function(t,k){
+   if(tr.tomas&&tr.tomas[k])return;
+   if(t<now)atrasadas.push({tr:tr,t:t});
+   else if(t-now<=3600000)porVencer.push({tr:tr,t:t});
+  });
+ });
+ if(atrasadas.length){
+  atrasadas.sort(function(a,b){return a.t-b.t});
+  h+='<div class="aviso bad">⚠️ '+atrasadas.length+' toma'+(atrasadas.length>1?'s':'')+' atrasada'+(atrasadas.length>1?'s':'')+' sin marcar: '
+   +atrasadas.slice(0,3).map(function(x){return escS(x.tr.medicamento)+' ('+escS(x.tr.persona||'')+') de las '+fmtHoraS(x.t)}).join(' · ')
+   +(atrasadas.length>3?' · y '+(atrasadas.length-3)+' más':'')+'</div>';
+ }
+ if(porVencer.length){
+  porVencer.sort(function(a,b){return a.t-b.t});
+  h+='<div class="aviso">⏰ Por vencer: '+porVencer.map(function(x){return escS(x.tr.medicamento)+' ('+escS(x.tr.persona||'')+') a las '+fmtHoraS(x.t)}).join(' · ')+'</div>';
+ }
+ host.innerHTML=h;
+}
+function checkNotifs(){
+ try{
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  var now=new Date();
+  state.tratamientos.forEach(function(tr){
+   generarTomas(tr).forEach(function(t,k){
+    if(tr.tomas&&tr.tomas[k])return;
+    var base='mednotif_'+tr.id+'_'+k;
+    if(now>=t&&!localStorage.getItem(base+'_vencida')){
+     localStorage.setItem(base+'_vencida','1');
+     new Notification('Toma vencida sin marcar',{body:tr.medicamento+' · '+(tr.persona||'')+' · era a las '+fmtHoraS(t)});
+    } else if(now>=new Date(t.getTime()-900000)&&now<t&&!localStorage.getItem(base+'_antes')){
+     localStorage.setItem(base+'_antes','1');
+     new Notification('Toma por vencer',{body:tr.medicamento+' · '+(tr.persona||'')+' · a las '+fmtHoraS(t)});
+    }
+   });
+  });
+ }catch(e){}
+}
+function syncTxt(txt){var sy=$('sync');if(sy)sy.textContent=txt}
+function syncDirTxt(txt){var sy=$('syncDir');if(sy)sy.textContent=txt}
+function openForm(tr){
+ var f=$('form-trat');if(!f)return;
+ f.classList.add('open');tratAbierto=true;
+ var vals={'f-medicamento':tr?tr.medicamento||'':'','f-persona':tr?tr.persona||'':'','f-dosis':tr?tr.dosis||'':'','f-cada':tr?tr.cadaHoras||'':'','f-dias':tr?tr.dias||'':'','f-primera':tr?tr.primera||'':''};
+ Object.keys(vals).forEach(function(id){var el=$(id);if(el)el.value=vals[id];borrador[id]=vals[id]});
+ editingId=tr?tr.id:null;
+}
+function closeForm(){var f=$('form-trat');if(f)f.classList.remove('open');tratAbierto=false;editingId=null}
+function onSubmitTrat(e){
+ e.preventDefault();
+ var data={medicamento:$('f-medicamento').value.trim(),persona:$('f-persona').value.trim(),dosis:$('f-dosis').value.trim(),
+  cadaHoras:$('f-cada').value.trim(),dias:$('f-dias').value.trim(),primera:$('f-primera').value};
+ if(!data.medicamento){alert('Falta: Medicamento');return}
+ if(!data.dosis){alert('Falta: Dosis');return}
+ if(!(parseFloat(data.cadaHoras)>0)){alert('Falta: Cada cuántas horas');return}
+ if(!(parseFloat(data.dias)>0)){alert('Falta: Por cuántos días');return}
+ if(!data.primera||!parseDT(data.primera)){alert('Falta: Primera toma (día y hora)');return}
+ if(editingId){var tr=state.tratamientos.find(function(x){return x.id===editingId});if(tr)Object.assign(tr,data)}
+ else state.tratamientos.push(Object.assign({id:uid(),tomas:{}},data));
+ closeForm();changed();
+}
+function changed(){state.updatedAt=Date.now();dirty=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(err){}renderTrat();clearTimeout(saveTimer);saveTimer=setTimeout(push,1200)}
+function push(){
+ if(!dirty)return;
+ if(!mListo){saveTimer=setTimeout(push,800);return}
+ syncTxt('Guardando…');
+ fetch(DB,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)}).then(function(r){
+  if(!r.ok)throw 0;dirty=false;syncTxt('Guardado ✓ · sincronizado');
+ }).catch(function(){syncTxt('Sin conexión · guardado en este aparato')});
+}
+function pull(){
+ if(tratAbierto||medAbierto)return;
+ if(dirty){push();return}
+ fetch(DB,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(remote){
+  mListo=true;
+  if(remote&&typeof remote==='object'&&(remote.updatedAt||0)>(state.updatedAt||0)){state=remote;if(!Array.isArray(state.tratamientos))state.tratamientos=[];try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}renderTrat()}
+  syncTxt('Guardado ✓ · sincronizado');
+ }).catch(function(){mListo=true;syncTxt('Sin conexión · guardado en este aparato')});
+}
+/* ----- Directorio medico: misma fuente que personal.html (llave medicos) ----- */
+var MEDF=[
+ {k:'nombre',l:'Nombre',t:'text',req:1},
+ {k:'especialidad',l:'Especialidad',t:'text'},
+ {k:'telefono',l:'Teléfono',t:'tel'},
+ {k:'direccion',l:'Dirección',t:'text'},
+ {k:'notas',l:'Notas',t:'textarea'}];
+function medHTML(it){return '<div class="t">'+escS(it.nombre)+(it.especialidad?' · '+escS(it.especialidad):'')+'</div>'
+ +(it.telefono?'<div class="d">Tel: '+escS(it.telefono)+'</div>':'')
+ +(it.direccion?'<div class="d">'+escS(it.direccion)+'</div>':'')
+ +(it.notas?'<div class="d">'+escS(it.notas)+'</div>':'')}
+function renderMed(){
+ var host=document.querySelector('#mod-medicos .list');if(!host)return;
+ var arr=pstate.medicos||[];
+ if(!arr.length){host.innerHTML='<p class="empty">Todavía nada aquí.</p>';return}
+ host.innerHTML=arr.map(function(it){return '<div class="item" data-id="'+it.id+'">'+medHTML(it)+'<div class="acts">'
+  +'<button type="button" class="btn-mini" data-act="edit" data-mod="medicos" data-id="'+it.id+'">Editar</button>'
+  +'<button type="button" class="btn-danger" data-act="del" data-mod="medicos" data-id="'+it.id+'">Quitar</button></div></div>'}).join('');
+}
+function buildMedForm(){
+ var form=document.querySelector('#mod-medicos form');if(!form||form.dataset.listo)return;
+ var h='';
+ MEDF.forEach(function(f){
+  h+='<label for="fm-'+f.k+'">'+escS(f.l)+'</label>';
+  if(f.t==='textarea')h+='<textarea id="fm-'+f.k+'"></textarea>';
+  else h+='<input id="fm-'+f.k+'" type="'+f.t+'">';
+ });
+ h+='<div class="formacts"><button type="submit" class="btn-save">Guardar</button><button type="button" class="btn-cancel" data-act="cancel" data-mod="medicos">Cancelar</button></div>';
+ form.innerHTML=h;
+ form.dataset.listo='1';
+ form.addEventListener('submit',function(e){e.preventDefault();saveMed()});
+}
+function openMedForm(it){
+ var form=document.querySelector('#mod-medicos form');if(!form)return;
+ buildMedForm();form.classList.add('open');medAbierto=true;
+ MEDF.forEach(function(f){var el=$('fm-'+f.k);var v=it?(it[f.k]==null?'':it[f.k]):'';if(el)el.value=v;borrador['fm-'+f.k]=v});
+ editingMed=it?it.id:null;
+}
+function closeMedForm(){var form=document.querySelector('#mod-medicos form');if(form)form.classList.remove('open');medAbierto=false;editingMed=null}
+function saveMed(){
+ var data={};
+ for(var i=0;i<MEDF.length;i++){
+  var f=MEDF[i];var el=$('fm-'+f.k);var v=el?el.value.trim():'';
+  if(f.req&&!v){alert('Falta: '+f.l);if(el)el.focus();return}
+  data[f.k]=v;
+ }
+ if(editingMed){var it=pstate.medicos.find(function(x){return x.id===editingMed});if(it)Object.assign(it,data)}
+ else pstate.medicos.push(Object.assign({id:uidp()},data));
+ editingMed=null;closeMedForm();changedP();
+}
+function changedP(){pstate.updatedAt=Date.now();pdirty=true;try{localStorage.setItem(KEYP,JSON.stringify(pstate))}catch(err){}renderMed();clearTimeout(psaveTimer);psaveTimer=setTimeout(pushP,1200)}
+function pushP(){
+ if(!pdirty)return;
+ if(!pListo){psaveTimer=setTimeout(pushP,800);return}
+ syncDirTxt('Directorio · Guardando…');
+ fetch(DBP,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pstate)}).then(function(r){
+  if(!r.ok)throw 0;pdirty=false;syncDirTxt('Directorio · Guardado ✓ · sincronizado');
+ }).catch(function(){syncDirTxt('Directorio · Sin conexión · guardado en este aparato')});
+}
+function pullP(){
+ if(tratAbierto||medAbierto)return;
+ if(pdirty){pushP();return}
+ fetch(DBP,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(remote){
+  pListo=true;
+  if(remote&&typeof remote==='object'&&(remote.updatedAt||0)>(pstate.updatedAt||0)){pstate=remote;KEYSP.forEach(function(k){if(!Array.isArray(pstate[k]))pstate[k]=[]});try{localStorage.setItem(KEYP,JSON.stringify(pstate))}catch(e){}renderMed()}
+  syncDirTxt('Directorio · Guardado ✓ · sincronizado');
+ }).catch(function(){pListo=true;syncDirTxt('Directorio · Sin conexión · guardado en este aparato')});
+}
+function iniciar(){
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-act]'):null;if(!b)return;
+  if(b.dataset.mod)return;
+  var act=b.dataset.act,tr;
+  if(act==='edit'){tr=state.tratamientos.find(function(x){return x.id===b.dataset.id});if(tr)openForm(tr)}
+  else if(act==='del'){tr=state.tratamientos.find(function(x){return x.id===b.dataset.id});if(tr&&confirm('¿Quitar este tratamiento y su calendario de tomas?')){state.tratamientos=state.tratamientos.filter(function(x){return x.id!==tr.id});changed()}}
+  else if(act==='marcar'){tr=state.tratamientos.find(function(x){return x.id===b.dataset.tr});if(tr){if(!tr.tomas)tr.tomas={};tr.tomas[b.dataset.k]=new Date().toISOString();changed()}}
+  else if(act==='desmarcar'){tr=state.tratamientos.find(function(x){return x.id===b.dataset.tr});if(tr&&tr.tomas){delete tr.tomas[b.dataset.k];changed()}}
+ });
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-act],[data-add]'):null;if(!b)return;
+  if(b.dataset.add){if(b.dataset.add==='medicos')openMedForm(null);return}
+  if(b.dataset.mod!=='medicos')return;
+  var act=b.dataset.act,id=b.dataset.id;
+  var it=id?pstate.medicos.find(function(x){return x.id===id}):null;
+  if(act==='cancel')closeMedForm();
+  else if(act==='edit'&&it)openMedForm(it);
+  else if(act==='del'&&it){if(confirm('¿Quitar este registro?')){pstate.medicos=pstate.medicos.filter(function(x){return x.id!==id});changedP()}}
+ });
+ document.addEventListener('input',function(e){
+  var id=e.target&&e.target.id;
+  if(id&&(id.indexOf('f-')===0||id.indexOf('fm-')===0))borrador[id]=e.target.value;
+ });
+ document.addEventListener('visibilitychange',function(){if(document.hidden){if(dirty)push();if(pdirty)pushP()}else{pull();pullP()}});
+ addEventListener('pagehide',function(){if(dirty)push();if(pdirty)pushP()});
+ addEventListener('online',function(){try{push()}catch(e){}try{pull()}catch(e){}try{pushP()}catch(e){}try{pullP()}catch(e){}});
+ pull();pullP();
+ setInterval(pull,12000);
+ setInterval(pullP,12000);
+ setInterval(function(){renderTrat();checkNotifs()},30000);
+}
+function montar(){
+ if(!iniciado){iniciado=true;iniciar()}
+ var ba=$('btn-add');if(ba)ba.addEventListener('click',function(){openForm(null)});
+ var bc=$('btn-cancel');if(bc)bc.addEventListener('click',closeForm);
+ var bh=$('btn-hijo');if(bh)bh.addEventListener('click',function(){var p=$('f-persona');if(p){p.value='Hijo';borrador['f-persona']='Hijo'}var d=$('f-dosis');if(d)d.focus()});
+ var ft=$('form-trat');if(ft)ft.addEventListener('submit',onSubmitTrat);
+ buildMedForm();
+ renderTrat();
+ renderMed();
+ if(tratAbierto){
+  var f=$('form-trat');
+  if(f){f.classList.add('open');Object.keys(borrador).forEach(function(id){if(id.indexOf('f-')===0){var el=$(id);if(el)el.value=borrador[id]}})}
+ }
+ if(medAbierto){
+  var fm=document.querySelector('#mod-medicos form');
+  if(fm){fm.classList.add('open');Object.keys(borrador).forEach(function(id){if(id.indexOf('fm-')===0){var el=$(id);if(el)el.value=borrador[id]}})}
+ }
+}
+return {montar:montar};
+})();
+/* Al terminar cada render del calendario, si la seccion activa es Salud se
+   monta su contenido (listas, formularios y estado abierto se conservan). */
+var renderAntesSalud = render;
+render = function(){
+ renderAntesSalud();
+ if (typeof S !== 'undefined' && S.tab === 'salud' && window.SaludMod) SaludMod.montar();
+};
+</script>
+</body>
 </html>
