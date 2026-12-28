@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Casa · Francisco Cab</title><meta name="theme-color" content="#1e3a5f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Francisco Cab">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>:root{--paper:#f0ede6;--card:#ffffff;--ink:#1c1916;--ink-soft:#6b6760;--ink-muted:#a09c96;--line:#e0dacb;--clay:#2563eb;--clay-pale:rgba(37,99,235,.10);--radius:14px;--pill:999px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{overflow-x:clip;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.5;min-height:100dvh}
@@ -36,10 +36,339 @@ footer{text-align:center;font-family:'DM Serif Display',Georgia,serif;font-style
 @media(min-width:700px){.wrap{max-width:900px;padding:0 2rem 3rem}.grid{grid-template-columns:1fr 1fr}h1{font-size:3.2rem}}
 @media(min-width:1100px){.wrap{max-width:1240px}body{font-size:17px}.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:3.8rem}.sub{font-size:1rem}}
 .fc-clock{width:100%;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;color:#1e3a5f;letter-spacing:.04em;margin:0 auto .9rem;font-size:clamp(1.35rem,5vw,2rem);line-height:1.1}.fc-clock small{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#6b6760;font-weight:700;margin-bottom:.25rem}
+[hidden]{display:none!important}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem}
+.tabs button{font:inherit;cursor:pointer;padding:.55rem 1.05rem;border:1px solid var(--line);border-radius:var(--pill);background:var(--card);color:var(--ink);font-size:.85rem;font-weight:700}
+.tabs button.activo{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+.sync{font-size:.8rem;color:var(--ink-soft);margin:.4rem 0 0}
+section.mod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.25rem;margin-top:1rem}
+section.mod h2{font-family:'DM Serif Display',Georgia,serif;font-weight:600;font-size:1.35rem;margin-bottom:.2rem}
+section.mod h2 em{font-style:italic;color:var(--clay)}
+.modhint{font-size:.82rem;color:var(--ink-soft);margin-bottom:.6rem}
+.empty{font-size:.88rem;color:var(--ink-muted);padding:.6rem 0}
+.item{border-top:1px solid var(--line);padding:.75rem 0}
+.item:first-of-type{border-top:0}
+.item .t{font-weight:700;font-size:1rem}
+.item .d{font-size:.88rem;color:var(--ink-soft);white-space:pre-wrap}
+.item .acts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
+.chip{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .55rem;border-radius:var(--pill);margin-left:.4rem;vertical-align:middle}
+.chip.ok{background:#dcfce7;color:#15803d}
+.chip.warn{background:#fef3c7;color:#92400e}
+.chip.bad{background:#fee2e2;color:#b91c1c}
+button{font:inherit;cursor:pointer;border:0;border-radius:var(--pill);padding:.6rem 1rem;font-weight:700;font-size:.9rem}
+.btn-add{background:var(--clay-pale);color:var(--clay);width:100%;padding:.85rem;font-size:1rem;margin-top:.6rem}
+.btn-mini{background:var(--clay-pale);color:#1e3a5f;padding:.45rem .8rem;font-size:.82rem}
+.btn-danger{background:#fee2e2;color:#b91c1c;padding:.45rem .8rem;font-size:.82rem}
+.btn-ok{background:#dcfce7;color:#15803d;padding:.45rem .8rem;font-size:.82rem}
+form.modform{display:none;margin-top:.8rem;border-top:1px dashed var(--line);padding-top:.8rem}
+form.modform.open{display:block}
+section.mod label{font-size:.78rem;font-weight:800;color:var(--ink-soft);display:block;margin:.7rem 0 .3rem;text-transform:uppercase;letter-spacing:.06em}
+section.mod input,section.mod select,section.mod textarea{width:100%;font:inherit;font-size:1rem;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+section.mod textarea{min-height:84px;resize:vertical}
+.formacts{display:flex;gap:.5rem;margin-top:1rem}
+.btn-save{background:#1e3a5f;color:#fff;flex:1;padding:.85rem;font-size:1rem}
+.btn-cancel{background:var(--card);border:1px solid var(--line);color:var(--ink-soft);padding:.85rem 1.1rem}
+.persona-row{display:flex;gap:.5rem;align-items:stretch}
+.persona-row input{flex:1}
+.persona-row button{flex-shrink:0}
+.aviso{border-radius:12px;padding:.8rem 1rem;margin-top:1rem;font-weight:600;font-size:.95rem;background:#fef3c7;color:#92400e;border:1px solid var(--line)}
+.aviso.bad{background:#fee2e2;color:#b91c1c}
+.dia{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#1e3a5f;margin:1rem 0 .2rem}
+.dia:first-child{margin-top:.2rem}
+.toma{display:flex;align-items:center;gap:.7rem;border-top:1px solid var(--line);padding:.6rem 0}
+.toma .hora{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.4rem}
+.toma .det{flex:1;min-width:0;font-size:.9rem}
+.toma .det .sub2{font-size:.8rem;color:var(--ink-soft)}
+.toma.atrasada .hora,.toma.atrasada .det{color:#b91c1c}
+.toma.tomada .det{color:var(--ink-soft)}
 </style></head><body><div class="wrap">
 <header>
 <div class="fc-clock" aria-label="Hora actual"><small>Hora</small><span id="fcClock">--:--:--</span></div><a class="back" href="index.html">‹ Francisco Cab</a>
 <div class="kicker">Francisco Cab · Casa</div><h1><em>Casa</em></h1><p class="sub">El hogar de Francisco Cab, dentro de su .</p>
 <nav aria-label="Francisco Cab"><a href="index.html">Inicio</a><a href="negocios.html">Negocios</a><a href="casa.html" class="activo">Casa</a></nav></header>
-<p class="label">Hogar</p><div class="grid"><a class="card" href="calendario-familiar.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div class="info"><div class="name">Calendario y pendientes <em>familiar</em></div><div class="desc">La app del hogar que ya existe: calendario, pendientes y organización familiar</div></div><span class="arrow">›</span></a><a class="card" href="medicamentos.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div><div class="info"><div class="name"><em>Medicamentos</em></div><div class="desc">Tratamientos de la casa: calendario de tomas calculado solo y control de cada dosis</div></div><span class="arrow">›</span></a><div class="card soon"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="info"><div class="name"><em>Hogar</em></div><div class="desc">Espacio por definir, todavía sin datos</div></div><span class="badge">Por definir</span></div></div><p class="label">Lo que sigue</p><div class="note">La app del hogar ya se abre desde aquí. Otros espacios de Casa se sumarán cuando se definan, sin datos inventados.</div>
-<footer>Francisco <em>Cab</em></footer></div><script type="application/json" id="gs-notas">{"version": "2026-12-19", "ultimo_cambio": "Icono PWA con logotipo Gama Sur, cache v8, leyes: guardado solo cambio real, telefono primero, sin scroll horizontal", "ordenes": ["logotipo dentro de la app no se toca, solo icono instalada", "diseno aprobado no cambia", "datos sagrados, sin ejemplos"], "arquitectura": "Francisco Cab/Gama Sur azul, PWA manifest+SW network-first, pagina general", "pendientes": ["renombrar repo a francisco-cab solo Alonso en GitHub Settings"], "riesgos": ["sin login en repo publico", "Android puede tardar en refrescar icono instalado; reinstalar desde link sin perder datos sincronizados"]}</script><script>(()=>{const el=document.getElementById('fcClock');const fmt=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});const tick=()=>{el.textContent=fmt.format(new Date())};tick();setInterval(tick,1000)})();</script></body></html>
+<div class="tabs" role="tablist"><button type="button" data-tab="inicio" class="activo">Inicio</button><button type="button" data-tab="medicamentos">Medicamentos</button></div>
+<div id="panel-inicio">
+<p class="label">Hogar</p><div class="grid"><a class="card" href="calendario-familiar.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div class="info"><div class="name">Calendario y pendientes <em>familiar</em></div><div class="desc">La app del hogar que ya existe: calendario, pendientes y organización familiar</div></div><span class="arrow">›</span></a><a class="card" href="#medicamentos"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div><div class="info"><div class="name"><em>Medicamentos</em></div><div class="desc">Tratamientos de la casa: calendario de tomas calculado solo y control de cada dosis</div></div><span class="arrow">›</span></a><div class="card soon"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="info"><div class="name"><em>Hogar</em></div><div class="desc">Espacio por definir, todavía sin datos</div></div><span class="badge">Por definir</span></div></div><p class="label">Lo que sigue</p><div class="note">La app del hogar ya se abre desde aquí. Otros espacios de Casa se sumarán cuando se definan, sin datos inventados.</div>
+</div>
+<div id="panel-medicamentos" hidden>
+<p class="sync" id="sync">Guardado ✓</p>
+<p class="modhint" style="margin-top:.5rem">Tratamientos de la casa: usted dice el medicamento, cada cuántas horas y por cuántos días, y aquí se calcula solo el calendario completo de tomas. Cada toma se marca cuando se toma. Al final va el directorio médico, el mismo de Personal.</p>
+<div id="avisos"></div>
+<section class="mod" id="mod-tratamientos"><h2>Tratamientos</h2><p class="modhint">Cada tratamiento lleva su propio calendario de tomas y su persona.</p><div class="list" id="lista-trat"></div><button class="btn-add" id="btn-add">+ Agregar tratamiento</button>
+<form class="modform" id="form-trat">
+<label for="f-medicamento">Medicamento</label><input id="f-medicamento" type="text" placeholder="Ej: Paracetamol 500 mg">
+<label for="f-persona">¿Quién lo toma?</label><div class="persona-row"><input id="f-persona" type="text" placeholder="Nombre de quien lo toma"><button type="button" class="btn-mini" id="btn-hijo">Hijo</button></div>
+<label for="f-dosis">Dosis</label><input id="f-dosis" type="text" placeholder="Ej: 1 tableta">
+<label for="f-cada">Cada cuántas horas</label><input id="f-cada" type="number" inputmode="numeric" min="1" step="any" placeholder="Ej: 8">
+<label for="f-dias">Por cuántos días</label><input id="f-dias" type="number" inputmode="numeric" min="1" step="any" placeholder="Ej: 3">
+<label for="f-primera">Primera toma (día y hora)</label><input id="f-primera" type="datetime-local">
+<div class="formacts"><button type="submit" class="btn-save">Guardar</button><button type="button" class="btn-cancel" id="btn-cancel">Cancelar</button></div>
+</form></section>
+<div id="calendarios"></div>
+<section class="mod" id="mod-medicos"><h2>Directorio <em>médico</em></h2><p class="modhint">Sus médicos: especialidad, teléfono y dirección, a la mano. Es el mismo directorio de la página Personal: lo que agregue aquí se ve allá, y al revés.</p><div class="list"></div><button class="btn-add" data-add="medicos">+ Agregar médico</button><form class="modform"></form></section>
+<p class="sync" id="syncDir">Directorio · Guardado ✓</p>
+</div>
+<footer>Francisco <em>Cab</em></footer></div><script type="application/json" id="gs-notas">{"version": "2026-12-19", "ultimo_cambio": "Icono PWA con logotipo Gama Sur, cache v8, leyes: guardado solo cambio real, telefono primero, sin scroll horizontal", "ordenes": ["logotipo dentro de la app no se toca, solo icono instalada", "diseno aprobado no cambia", "datos sagrados, sin ejemplos"], "arquitectura": "Francisco Cab/Gama Sur azul, PWA manifest+SW network-first, pagina general", "pendientes": ["renombrar repo a francisco-cab solo Alonso en GitHub Settings"], "riesgos": ["sin login en repo publico", "Android puede tardar en refrescar icono instalado; reinstalar desde link sin perder datos sincronizados"]}</script><script>(()=>{const el=document.getElementById('fcClock');const fmt=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});const tick=()=>{el.textContent=fmt.format(new Date())};tick();setInterval(tick,1000)})();</script><script>
+/* Pestañas de Casa: Inicio / Medicamentos */
+(()=>{const btns=[].slice.call(document.querySelectorAll('.tabs button[data-tab]'));
+function activar(t){btns.forEach(b=>b.classList.toggle('activo',b.dataset.tab===t));
+ const pi=document.getElementById('panel-inicio'),pm=document.getElementById('panel-medicamentos');
+ if(pi)pi.hidden=t!=='inicio';if(pm)pm.hidden=t!=='medicamentos';
+ try{history.replaceState(null,'',t==='medicamentos'?'#medicamentos':'#inicio')}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>activar(b.dataset.tab)));
+document.querySelectorAll('a[href="#medicamentos"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();activar('medicamentos');window.scrollTo({top:0,behavior:'smooth'})}));
+if(location.hash==='#medicamentos')activar('medicamentos');
+})();
+</script><script>
+/* Motor de medicamentos: el mismo de medicamentos.html, mismo nodo
+   medicamentos-casa/state, para que la pestaña y la pagina vean lo mismo. */
+(()=>{'use strict';
+const DB='https://mi-horario-3746e-default-rtdb.firebaseio.com/medicamentos-casa/state.json';
+const KEY='francisco_medicamentos_v1';
+const MODO_OFFLINE=false;
+let state; if(MODO_OFFLINE){try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+if(!state||typeof state!=='object'||Array.isArray(state))state={};
+if(!Array.isArray(state.tratamientos))state.tratamientos=[];
+if(!state.updatedAt)state.updatedAt=0;
+let dirty=false,saveTimer=null,editingId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=> 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function pad(n){return String(n).padStart(2,'0')}
+function parseDT(s){if(!s)return null;const p=String(s).split('T');if(p.length<2)return null;const a=p[0].split('-').map(Number);const b=p[1].split(':').map(Number);if(!a[0]||!a[1]||!a[2])return null;return new Date(a[0],a[1]-1,a[2],b[0]||0,b[1]||0)}
+function fmtDia(d){return d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}
+function fmtFechaCorta(d){return d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}
+function fmtHora(d){return pad(d.getHours())+':'+pad(d.getMinutes())}
+function generarTomas(tr){
+ const ini=parseDT(tr.primera);if(!ini)return[];
+ const cada=parseFloat(tr.cadaHoras),dias=parseFloat(tr.dias);
+ if(!(cada>0)||!(dias>0))return[];
+ const total=Math.ceil((dias*24)/cada-1e-9);
+ const out=[];
+ for(let k=0;k<total;k++)out.push(new Date(ini.getTime()+k*cada*3600000));
+ return out;
+}
+function tomadasCount(tr,tomas){let n=0;tomas.forEach((t,k)=>{if(tr.tomas&&tr.tomas[k])n++});return n}
+function render(){
+ const host=$('lista-trat');
+ if(!state.tratamientos.length){host.innerHTML='<p class="empty">Todavía no hay tratamientos.</p>'}
+ else host.innerHTML=state.tratamientos.map(tr=>{
+  const tomas=generarTomas(tr),n=tomas.length,hechas=tomadasCount(tr,tomas);
+  const ultima=n?tomas[n-1]:null;
+  const chip=hechas>=n&&n>0?'<span class="chip ok">Terminado</span>':'<span class="chip warn">En curso</span>';
+  return '<div class="item"><div class="t">'+esc(tr.medicamento)+chip+'</div>'
+   +'<div class="d">'+esc(tr.persona||'')+(tr.persona?' · ':'')+esc(tr.dosis||'')+'</div>'
+   +'<div class="d">Cada '+esc(tr.cadaHoras)+' h por '+esc(tr.dias)+' días · '+n+' tomas · van '+hechas+' tomadas</div>'
+   +(ultima?'<div class="d">Primera: '+fmtFechaCorta(tomas[0])+' '+fmtHora(tomas[0])+' · Última: '+fmtFechaCorta(ultima)+' '+fmtHora(ultima)+'</div>':'')
+   +'<div class="acts"><button class="btn-mini" data-act="edit" data-id="'+tr.id+'">Editar</button>'
+   +'<button class="btn-danger" data-act="del" data-id="'+tr.id+'">Quitar</button></div></div>';
+ }).join('');
+ renderCalendarios();
+ renderAvisos();
+}
+function renderCalendarios(){
+ const host=$('calendarios');const now=new Date();let h='';
+ state.tratamientos.forEach(tr=>{
+  const tomas=generarTomas(tr);if(!tomas.length)return;
+  let sigIdx=-1;
+  tomas.forEach((t,k)=>{if(sigIdx<0&&!(tr.tomas&&tr.tomas[k])&&t>=now)sigIdx=k});
+  h+='<section class="mod"><h2>'+esc(tr.medicamento)+'</h2><p class="modhint">'+esc(tr.persona||'')+(tr.persona?' · ':'')+esc(tr.dosis||'')+' · cada '+esc(tr.cadaHoras)+' h</p>';
+  let diaActual='';
+  tomas.forEach((t,k)=>{
+   const dia=fmtDia(t);
+   if(dia!==diaActual){diaActual=dia;h+='<div class="dia">'+esc(dia)+'</div>'}
+   const marca=tr.tomas&&tr.tomas[k]?new Date(tr.tomas[k]):null;
+   const atrasada=!marca&&t<now;
+   const cls=marca?'toma tomada':atrasada?'toma atrasada':'toma';
+   let estado,boton;
+   if(marca){estado='<span class="chip ok">Tomada '+fmtHora(marca)+'</span>';boton='<button class="btn-mini" data-act="desmarcar" data-tr="'+tr.id+'" data-k="'+k+'">Deshacer</button>'}
+   else if(atrasada){estado='<span class="chip bad">Atrasada</span>';boton='<button class="btn-ok" data-act="marcar" data-tr="'+tr.id+'" data-k="'+k+'">✓ Tomada</button>'}
+   else{estado=k===sigIdx?'<span class="chip warn">Siguiente</span>':'';boton='<button class="btn-ok" data-act="marcar" data-tr="'+tr.id+'" data-k="'+k+'">✓ Tomada</button>'}
+   h+='<div class="'+cls+'"><div class="hora">'+fmtHora(t)+'</div><div class="det">'+esc(tr.dosis||'')+(tr.persona?'<div class="sub2">'+esc(tr.persona)+'</div>':'')+'</div>'+estado+boton+'</div>';
+  });
+  h+='</section>';
+ });
+ host.innerHTML=h;
+}
+function renderAvisos(){
+ const host=$('avisos');if(!host)return;const now=new Date();let h='';
+ const atrasadas=[],porVencer=[];
+ state.tratamientos.forEach(tr=>{
+  generarTomas(tr).forEach((t,k)=>{
+   if(tr.tomas&&tr.tomas[k])return;
+   if(t<now)atrasadas.push({tr:tr,t:t});
+   else if(t-now<=3600000)porVencer.push({tr:tr,t:t});
+  });
+ });
+ if(atrasadas.length){
+  atrasadas.sort((a,b)=>a.t-b.t);
+  h+='<div class="aviso bad">⚠️ '+atrasadas.length+' toma'+(atrasadas.length>1?'s':'')+' atrasada'+(atrasadas.length>1?'s':'')+' sin marcar: '
+   +atrasadas.slice(0,3).map(x=>esc(x.tr.medicamento)+' ('+esc(x.tr.persona||'')+') de las '+fmtHora(x.t)).join(' · ')
+   +(atrasadas.length>3?' · y '+(atrasadas.length-3)+' más':'')+'</div>';
+ }
+ if(porVencer.length){
+  porVencer.sort((a,b)=>a.t-b.t);
+  h+='<div class="aviso">⏰ Por vencer: '+porVencer.map(x=>esc(x.tr.medicamento)+' ('+esc(x.tr.persona||'')+') a las '+fmtHora(x.t)).join(' · ')+'</div>';
+ }
+ host.innerHTML=h;
+}
+function checkNotifs(){
+ try{
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const now=new Date();
+  state.tratamientos.forEach(tr=>{
+   generarTomas(tr).forEach((t,k)=>{
+    if(tr.tomas&&tr.tomas[k])return;
+    const base='mednotif_'+tr.id+'_'+k;
+    if(now>=t&&!localStorage.getItem(base+'_vencida')){
+     localStorage.setItem(base+'_vencida','1');
+     new Notification('Toma vencida sin marcar',{body:tr.medicamento+' · '+(tr.persona||'')+' · era a las '+fmtHora(t)});
+    } else if(now>=new Date(t.getTime()-900000)&&now<t&&!localStorage.getItem(base+'_antes')){
+     localStorage.setItem(base+'_antes','1');
+     new Notification('Toma por vencer',{body:tr.medicamento+' · '+(tr.persona||'')+' · a las '+fmtHora(t)});
+    }
+   });
+  });
+ }catch(e){}
+}
+function openForm(tr){
+ $('form-trat').classList.add('open');
+ $('f-medicamento').value=tr?tr.medicamento||'':'';
+ $('f-persona').value=tr?tr.persona||'':'';
+ $('f-dosis').value=tr?tr.dosis||'':'';
+ $('f-cada').value=tr?tr.cadaHoras||'':'';
+ $('f-dias').value=tr?tr.dias||'':'';
+ $('f-primera').value=tr?tr.primera||'':'';
+ editingId=tr?tr.id:null;
+}
+function closeForm(){$('form-trat').classList.remove('open');editingId=null}
+$('btn-add').addEventListener('click',()=>openForm(null));
+$('btn-cancel').addEventListener('click',closeForm);
+$('btn-hijo').addEventListener('click',()=>{$('f-persona').value='Hijo';$('f-dosis').focus()});
+$('form-trat').addEventListener('submit',e=>{
+ e.preventDefault();
+ const data={medicamento:$('f-medicamento').value.trim(),persona:$('f-persona').value.trim(),dosis:$('f-dosis').value.trim(),
+  cadaHoras:$('f-cada').value.trim(),dias:$('f-dias').value.trim(),primera:$('f-primera').value};
+ if(!data.medicamento){alert('Falta: Medicamento');return}
+ if(!data.dosis){alert('Falta: Dosis');return}
+ if(!(parseFloat(data.cadaHoras)>0)){alert('Falta: Cada cuántas horas');return}
+ if(!(parseFloat(data.dias)>0)){alert('Falta: Por cuántos días');return}
+ if(!data.primera||!parseDT(data.primera)){alert('Falta: Primera toma (día y hora)');return}
+ if(editingId){const tr=state.tratamientos.find(x=>x.id===editingId);if(tr)Object.assign(tr,data)}
+ else state.tratamientos.push(Object.assign({id:uid(),tomas:{}},data));
+ closeForm();changed();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ if(b.dataset.mod)return;
+ const act=b.dataset.act;
+ if(act==='edit'){const tr=state.tratamientos.find(x=>x.id===b.dataset.id);if(tr)openForm(tr)}
+ else if(act==='del'){const tr=state.tratamientos.find(x=>x.id===b.dataset.id);if(tr&&confirm('¿Quitar este tratamiento y su calendario de tomas?')){state.tratamientos=state.tratamientos.filter(x=>x.id!==tr.id);changed()}}
+ else if(act==='marcar'){const tr=state.tratamientos.find(x=>x.id===b.dataset.tr);if(tr){if(!tr.tomas)tr.tomas={};tr.tomas[b.dataset.k]=new Date().toISOString();changed()}}
+ else if(act==='desmarcar'){const tr=state.tratamientos.find(x=>x.id===b.dataset.tr);if(tr&&tr.tomas){delete tr.tomas[b.dataset.k];changed()}}
+});
+function changed(){state.updatedAt=Date.now();dirty=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(err){}render();clearTimeout(saveTimer);saveTimer=setTimeout(push,1200)}
+async function push(){if(!dirty)return;try{$('sync').textContent='Guardando…';const r=await fetch(DB,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});if(!r.ok)throw 0;dirty=false;$('sync').textContent='Guardado ✓ · sincronizado'}catch(e){$('sync').textContent='Sin conexión · guardado en este aparato'}}
+async function pull(){
+ const ae=document.activeElement;
+ if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
+ if(editingId)return;
+ if(dirty){push();return}
+ try{const r=await fetch(DB,{cache:'no-store'});if(!r.ok)return;const remote=await r.json();
+  if(remote&&typeof remote==='object'&&(remote.updatedAt||0)>(state.updatedAt||0)){state=remote;if(!Array.isArray(state.tratamientos))state.tratamientos=[];try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}render()}
+  else if(!remote){push()}
+  $('sync').textContent='Guardado ✓ · sincronizado'}catch(e){$('sync').textContent='Sin conexión · guardado en este aparato'}}
+render();pull();setInterval(pull,12000);
+setInterval(()=>{render();checkNotifs()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dirty)push()}else pull()});
+addEventListener('pagehide',()=>{if(dirty)push()});
+addEventListener('online',function(){try{push()}catch(e){}try{pull()}catch(e){}});
+})();
+</script><script>
+/* Directorio medico de la pestaña: MISMA fuente que personal.html
+   (estado app-francisco-personal, llave medicos). Se carga y se guarda el
+   estado personal COMPLETO, igual que en Personal, para no perder nada:
+   lo que se captura aqui se ve en Personal y al reves. */
+(()=>{'use strict';
+const DBP='https://mi-horario-3746e-default-rtdb.firebaseio.com/app-francisco-personal/state.json';
+const KEYP='francisco_personal_v1';
+const KEYSP=['pagos','carros','documentos','notas','fechas','salud','medicos','lista'];
+let pstate={};KEYSP.forEach(k=>{pstate[k]=[]});pstate.updatedAt=0;
+let pdirty=false,psaveTimer=null,editingMed=null;
+const $p=id=>document.getElementById(id);
+const escp=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uidp=()=> 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const MEDF=[
+ {k:'nombre',l:'Nombre',t:'text',req:1},
+ {k:'especialidad',l:'Especialidad',t:'text'},
+ {k:'telefono',l:'Teléfono',t:'tel'},
+ {k:'direccion',l:'Dirección',t:'text'},
+ {k:'notas',l:'Notas',t:'textarea'}];
+function medHTML(it){return '<div class="t">'+escp(it.nombre)+(it.especialidad?' · '+escp(it.especialidad):'')+'</div>'
+ +(it.telefono?'<div class="d">Tel: '+escp(it.telefono)+'</div>':'')
+ +(it.direccion?'<div class="d">'+escp(it.direccion)+'</div>':'')
+ +(it.notas?'<div class="d">'+escp(it.notas)+'</div>':'')}
+function renderMed(){
+ const host=document.querySelector('#mod-medicos .list');if(!host)return;
+ const arr=pstate.medicos||[];
+ if(!arr.length){host.innerHTML='<p class="empty">Todavía nada aquí.</p>';return}
+ host.innerHTML=arr.map(it=>'<div class="item" data-id="'+it.id+'">'+medHTML(it)+'<div class="acts">'
+  +'<button class="btn-mini" data-act="edit" data-mod="medicos" data-id="'+it.id+'">Editar</button>'
+  +'<button class="btn-danger" data-act="del" data-mod="medicos" data-id="'+it.id+'">Quitar</button></div></div>').join('');
+}
+function buildMedForm(){
+ const form=document.querySelector('#mod-medicos form');if(!form)return;
+ let h='';
+ MEDF.forEach(f=>{
+  h+='<label for="fm-'+f.k+'">'+escp(f.l)+'</label>';
+  if(f.t==='textarea')h+='<textarea id="fm-'+f.k+'"></textarea>';
+  else h+='<input id="fm-'+f.k+'" type="'+f.t+'">';
+ });
+ h+='<div class="formacts"><button type="submit" class="btn-save">Guardar</button><button type="button" class="btn-cancel" data-act="cancel" data-mod="medicos">Cancelar</button></div>';
+ form.innerHTML=h;
+ form.addEventListener('submit',e=>{e.preventDefault();saveMed()});
+}
+function openMedForm(it){
+ const form=document.querySelector('#mod-medicos form');if(!form)return;form.classList.add('open');
+ MEDF.forEach(f=>{const el=$p('fm-'+f.k);if(el)el.value=it?(it[f.k]==null?'':it[f.k]):''});
+ editingMed=it?it.id:null;
+}
+function closeMedForm(){const form=document.querySelector('#mod-medicos form');if(form)form.classList.remove('open');editingMed=null}
+function saveMed(){
+ const data={};
+ for(const f of MEDF){
+  const el=$p('fm-'+f.k);const v=el?el.value.trim():'';
+  if(f.req&&!v){alert('Falta: '+f.l);if(el)el.focus();return}
+  data[f.k]=v;
+ }
+ if(editingMed){const it=pstate.medicos.find(x=>x.id===editingMed);if(it)Object.assign(it,data)}
+ else pstate.medicos.push(Object.assign({id:uidp()},data));
+ editingMed=null;closeMedForm();changedP();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act],[data-add]');if(!b)return;
+ if(b.dataset.add){if(b.dataset.add==='medicos')openMedForm(null);return}
+ if(b.dataset.mod!=='medicos')return;
+ const act=b.dataset.act,id=b.dataset.id;
+ const it=id?pstate.medicos.find(x=>x.id===id):null;
+ if(act==='cancel')closeMedForm();
+ else if(act==='edit'&&it)openMedForm(it);
+ else if(act==='del'&&it){if(confirm('¿Quitar este registro?')){pstate.medicos=pstate.medicos.filter(x=>x.id!==id);changedP()}}
+});
+function changedP(){pstate.updatedAt=Date.now();pdirty=true;try{localStorage.setItem(KEYP,JSON.stringify(pstate))}catch(err){}renderMed();clearTimeout(psaveTimer);psaveTimer=setTimeout(pushP,1200)}
+async function pushP(){if(!pdirty)return;try{$p('syncDir').textContent='Directorio · Guardando…';const r=await fetch(DBP,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pstate)});if(!r.ok)throw 0;pdirty=false;$p('syncDir').textContent='Directorio · Guardado ✓ · sincronizado'}catch(e){$p('syncDir').textContent='Directorio · Sin conexión · guardado en este aparato'}}
+async function pullP(){
+ const ae=document.activeElement;
+ if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
+ if(editingMed)return;
+ if(pdirty){pushP();return}
+ try{const r=await fetch(DBP,{cache:'no-store'});if(!r.ok)return;const remote=await r.json();
+  if(remote&&typeof remote==='object'&&(remote.updatedAt||0)>(pstate.updatedAt||0)){pstate=remote;KEYSP.forEach(k=>{if(!Array.isArray(pstate[k]))pstate[k]=[]});try{localStorage.setItem(KEYP,JSON.stringify(pstate))}catch(e){}renderMed()}
+  else if(!remote){pushP()}
+  $p('syncDir').textContent='Directorio · Guardado ✓ · sincronizado'}catch(e){$p('syncDir').textContent='Directorio · Sin conexión · guardado en este aparato'}}
+buildMedForm();renderMed();pullP();setInterval(pullP,12000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pdirty)pushP()}else pullP()});
+addEventListener('pagehide',()=>{if(pdirty)pushP()});
+addEventListener('online',function(){try{pushP()}catch(e){}try{pullP()}catch(e){}});
+})();
+</script></body></html>
