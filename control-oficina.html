@@ -49,7 +49,11 @@ input{width:100%;font:inherit;font-size:1.05rem;padding:.8rem;border:1px solid v
 .hint{font-size:.88rem;color:var(--soft);margin-top:.7rem}
 footer{text-align:center;color:var(--soft);font-family:'DM Serif Display',serif;font-style:italic;padding:1.5rem}
 @media(min-width:700px){.days{grid-template-columns:repeat(6,1fr)}.wrap{padding:0 1.5rem 3rem}}
-</style></head><body><div class="wrap" id="app">
+</style><style id="gs-glass">
+/* Cristal tipo Finanzas (29 dic): pestanas y navegacion translucidas con desenfoque; sin fondos fotograficos todavia */
+.weeknav,.calnav{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+</style>
+</head><body><div class="wrap" id="app">
 <header><a class="back" href="negocios.html">‹ Negocios</a>
 <div class="kicker">Francisco Cab · Negocios</div><h1>Control <em>oficina</em></h1>
 <p class="sub">Asistencia de Alonso, pago de la semana y disponibilidad del jefe.</p>
