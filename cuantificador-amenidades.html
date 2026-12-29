@@ -1763,7 +1763,7 @@ function renderPrices() {
 }
 /* Sobrescribe STATE.prices con el precio COMPRA sin IVA del Gestor de Precios.
    Fuente viva: localStorage 'gamasur_data' y nodo Firebase gamasur/db.
-   Panel MAKROS II Entrepiso por espesor; se excluye la variante "Sin Postes". */
+   Panel MAKROS II Entrepiso por espesor; se prefiere la variante "Sin Poste" si existe tarjeta, si no la estándar. */
 function preciosDesdeGestor(db) {
   if (!Array.isArray(db)) return false;
   let cambio = false;
@@ -1771,8 +1771,8 @@ function preciosDesdeGestor(db) {
     const esFila = x => x && /MAKROS/i.test(x.descripcion || '')
       && new RegExp('\\b' + p.espesor + '\\s*cm\\b', 'i').test(x.descripcion || '')
       && Number(x.precioCompra) > 0;
-    const fila = db.find(x => esFila(x) && /sin\s*postes/i.test(x.descripcion || ''))
-              || db.find(x => esFila(x) && !/sin\s*postes/i.test(x.descripcion || ''));
+    const fila = db.find(x => esFila(x) && /sin\s*postes?/i.test(x.descripcion || ''))
+              || db.find(x => esFila(x) && !/sin\s*postes?/i.test(x.descripcion || ''));
     if (fila && STATE.prices[p.code] !== Number(fila.precioCompra)) {
       STATE.prices[p.code] = Number(fila.precioCompra);
       cambio = true;
@@ -3267,7 +3267,7 @@ function renderCotizacion() {
     const importeCliente = g.totalMl * puCliente;
     lineas += `<tr>
       <td class="text">
-        <strong>MAKROS II ${p.code} · espesor ${p.espesor} cm</strong>
+        <strong>MAKROS II ${p.code} · espesor ${p.espesor} cm · SIN POSTE</strong>
         <span class="desc">Panel de entrepiso aislante ${p.densidad||20} kg/m³ · ${p.espesor} cm espesor · ${sumPzas} pzas en ${lengths.length} medida(s)</span>
       </td>
       <td class="right">${fmtNum(g.totalMl,2)}</td>
