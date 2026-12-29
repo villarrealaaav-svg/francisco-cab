@@ -1768,10 +1768,11 @@ function preciosDesdeGestor(db) {
   if (!Array.isArray(db)) return false;
   let cambio = false;
   PANEL_TYPES.forEach(p => {
-    const fila = db.find(x => x && /MAKROS/i.test(x.descripcion || '')
+    const esFila = x => x && /MAKROS/i.test(x.descripcion || '')
       && new RegExp('\\b' + p.espesor + '\\s*cm\\b', 'i').test(x.descripcion || '')
-      && !/sin\\s*postes/i.test(x.descripcion || '')
-      && Number(x.precioCompra) > 0);
+      && Number(x.precioCompra) > 0;
+    const fila = db.find(x => esFila(x) && /sin\s*postes/i.test(x.descripcion || ''))
+              || db.find(x => esFila(x) && !/sin\s*postes/i.test(x.descripcion || ''));
     if (fila && STATE.prices[p.code] !== Number(fila.precioCompra)) {
       STATE.prices[p.code] = Number(fila.precioCompra);
       cambio = true;
