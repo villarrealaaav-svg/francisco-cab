@@ -92,7 +92,7 @@ section.mod textarea{min-height:84px;resize:vertical}
 </div>
 <div id="panel-medicamentos" hidden>
 <p class="sync" id="sync">Guardado ✓</p>
-<p class="modhint" style="margin-top:.5rem">Tratamientos de la casa: usted dice el medicamento, cada cuántas horas y por cuántos días, y aquí se calcula solo el calendario completo de tomas. Cada toma se marca cuando se toma. Al final va el directorio médico, el mismo de Personal.</p>
+<p class="modhint" style="margin-top:.5rem">Tratamientos de la casa: usted dice el medicamento, cada cuántas horas y por cuántos días, y aquí se calcula solo el calendario completo de tomas. Cada toma se marca cuando se toma.</p>
 <div id="avisos"></div>
 <section class="mod" id="mod-tratamientos"><h2>Tratamientos</h2><p class="modhint">Cada tratamiento lleva su propio calendario de tomas y su persona.</p><div class="list" id="lista-trat"></div><button class="btn-add" id="btn-add">+ Agregar tratamiento</button>
 <form class="modform" id="form-trat">
@@ -105,8 +105,6 @@ section.mod textarea{min-height:84px;resize:vertical}
 <div class="formacts"><button type="submit" class="btn-save">Guardar</button><button type="button" class="btn-cancel" id="btn-cancel">Cancelar</button></div>
 </form></section>
 <div id="calendarios"></div>
-<section class="mod" id="mod-medicos"><h2>Directorio <em>médico</em></h2><p class="modhint">Sus médicos: especialidad, teléfono y dirección, a la mano. Es el mismo directorio de la página Personal: lo que agregue aquí se ve allá, y al revés.</p><div class="list"></div><button class="btn-add" data-add="medicos">+ Agregar médico</button><form class="modform"></form></section>
-<p class="sync" id="syncDir">Directorio · Guardado ✓</p>
 </div>
 <footer>Francisco <em>Cab</em></footer></div><script type="application/json" id="gs-notas">{"version": "2026-12-19", "ultimo_cambio": "Icono PWA con logotipo Gama Sur, cache v8, leyes: guardado solo cambio real, telefono primero, sin scroll horizontal", "ordenes": ["logotipo dentro de la app no se toca, solo icono instalada", "diseno aprobado no cambia", "datos sagrados, sin ejemplos"], "arquitectura": "Francisco Cab/Gama Sur azul, PWA manifest+SW network-first, pagina general", "pendientes": ["renombrar repo a francisco-cab solo Alonso en GitHub Settings"], "riesgos": ["sin login en repo publico", "Android puede tardar en refrescar icono instalado; reinstalar desde link sin perder datos sincronizados"]}</script><script>(()=>{const el=document.getElementById('fcClock');const fmt=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});const tick=()=>{el.textContent=fmt.format(new Date())};tick();setInterval(tick,1000)})();</script><script>
 /* Pestañas de Casa: Inicio / Medicamentos */
@@ -283,92 +281,5 @@ setInterval(()=>{render();checkNotifs()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dirty)push()}else pull()});
 addEventListener('pagehide',()=>{if(dirty)push()});
 addEventListener('online',function(){try{push()}catch(e){}try{pull()}catch(e){}});
-})();
-</script><script>
-/* Directorio medico de la pestaña: MISMA fuente que personal.html
-   (estado app-francisco-personal, llave medicos). Se carga y se guarda el
-   estado personal COMPLETO, igual que en Personal, para no perder nada:
-   lo que se captura aqui se ve en Personal y al reves. */
-(()=>{'use strict';
-const DBP='https://mi-horario-3746e-default-rtdb.firebaseio.com/app-francisco-personal/state.json';
-const KEYP='francisco_personal_v1';
-const KEYSP=['pagos','carros','documentos','notas','fechas','salud','medicos','lista'];
-let pstate={};KEYSP.forEach(k=>{pstate[k]=[]});pstate.updatedAt=0;
-let pdirty=false,psaveTimer=null,editingMed=null;
-const $p=id=>document.getElementById(id);
-const escp=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uidp=()=> 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const MEDF=[
- {k:'nombre',l:'Nombre',t:'text',req:1},
- {k:'especialidad',l:'Especialidad',t:'text'},
- {k:'telefono',l:'Teléfono',t:'tel'},
- {k:'direccion',l:'Dirección',t:'text'},
- {k:'notas',l:'Notas',t:'textarea'}];
-function medHTML(it){return '<div class="t">'+escp(it.nombre)+(it.especialidad?' · '+escp(it.especialidad):'')+'</div>'
- +(it.telefono?'<div class="d">Tel: '+escp(it.telefono)+'</div>':'')
- +(it.direccion?'<div class="d">'+escp(it.direccion)+'</div>':'')
- +(it.notas?'<div class="d">'+escp(it.notas)+'</div>':'')}
-function renderMed(){
- const host=document.querySelector('#mod-medicos .list');if(!host)return;
- const arr=pstate.medicos||[];
- if(!arr.length){host.innerHTML='<p class="empty">Todavía nada aquí.</p>';return}
- host.innerHTML=arr.map(it=>'<div class="item" data-id="'+it.id+'">'+medHTML(it)+'<div class="acts">'
-  +'<button class="btn-mini" data-act="edit" data-mod="medicos" data-id="'+it.id+'">Editar</button>'
-  +'<button class="btn-danger" data-act="del" data-mod="medicos" data-id="'+it.id+'">Quitar</button></div></div>').join('');
-}
-function buildMedForm(){
- const form=document.querySelector('#mod-medicos form');if(!form)return;
- let h='';
- MEDF.forEach(f=>{
-  h+='<label for="fm-'+f.k+'">'+escp(f.l)+'</label>';
-  if(f.t==='textarea')h+='<textarea id="fm-'+f.k+'"></textarea>';
-  else h+='<input id="fm-'+f.k+'" type="'+f.t+'">';
- });
- h+='<div class="formacts"><button type="submit" class="btn-save">Guardar</button><button type="button" class="btn-cancel" data-act="cancel" data-mod="medicos">Cancelar</button></div>';
- form.innerHTML=h;
- form.addEventListener('submit',e=>{e.preventDefault();saveMed()});
-}
-function openMedForm(it){
- const form=document.querySelector('#mod-medicos form');if(!form)return;form.classList.add('open');
- MEDF.forEach(f=>{const el=$p('fm-'+f.k);if(el)el.value=it?(it[f.k]==null?'':it[f.k]):''});
- editingMed=it?it.id:null;
-}
-function closeMedForm(){const form=document.querySelector('#mod-medicos form');if(form)form.classList.remove('open');editingMed=null}
-function saveMed(){
- const data={};
- for(const f of MEDF){
-  const el=$p('fm-'+f.k);const v=el?el.value.trim():'';
-  if(f.req&&!v){alert('Falta: '+f.l);if(el)el.focus();return}
-  data[f.k]=v;
- }
- if(editingMed){const it=pstate.medicos.find(x=>x.id===editingMed);if(it)Object.assign(it,data)}
- else pstate.medicos.push(Object.assign({id:uidp()},data));
- editingMed=null;closeMedForm();changedP();
-}
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-act],[data-add]');if(!b)return;
- if(b.dataset.add){if(b.dataset.add==='medicos')openMedForm(null);return}
- if(b.dataset.mod!=='medicos')return;
- const act=b.dataset.act,id=b.dataset.id;
- const it=id?pstate.medicos.find(x=>x.id===id):null;
- if(act==='cancel')closeMedForm();
- else if(act==='edit'&&it)openMedForm(it);
- else if(act==='del'&&it){if(confirm('¿Quitar este registro?')){pstate.medicos=pstate.medicos.filter(x=>x.id!==id);changedP()}}
-});
-function changedP(){pstate.updatedAt=Date.now();pdirty=true;try{localStorage.setItem(KEYP,JSON.stringify(pstate))}catch(err){}renderMed();clearTimeout(psaveTimer);psaveTimer=setTimeout(pushP,1200)}
-async function pushP(){if(!pdirty)return;try{$p('syncDir').textContent='Directorio · Guardando…';const r=await fetch(DBP,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(pstate)});if(!r.ok)throw 0;pdirty=false;$p('syncDir').textContent='Directorio · Guardado ✓ · sincronizado'}catch(e){$p('syncDir').textContent='Directorio · Sin conexión · guardado en este aparato'}}
-async function pullP(){
- const ae=document.activeElement;
- if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
- if(editingMed)return;
- if(pdirty){pushP();return}
- try{const r=await fetch(DBP,{cache:'no-store'});if(!r.ok)return;const remote=await r.json();
-  if(remote&&typeof remote==='object'&&(remote.updatedAt||0)>(pstate.updatedAt||0)){pstate=remote;KEYSP.forEach(k=>{if(!Array.isArray(pstate[k]))pstate[k]=[]});try{localStorage.setItem(KEYP,JSON.stringify(pstate))}catch(e){}renderMed()}
-  else if(!remote){pushP()}
-  $p('syncDir').textContent='Directorio · Guardado ✓ · sincronizado'}catch(e){$p('syncDir').textContent='Directorio · Sin conexión · guardado en este aparato'}}
-buildMedForm();renderMed();pullP();setInterval(pullP,12000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pdirty)pushP()}else pullP()});
-addEventListener('pagehide',()=>{if(pdirty)pushP()});
-addEventListener('online',function(){try{pushP()}catch(e){}try{pullP()}catch(e){}});
 })();
 </script></body></html>
