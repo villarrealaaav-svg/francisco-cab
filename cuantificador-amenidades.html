@@ -4354,11 +4354,19 @@ PANEL_TYPES.forEach(p => {
   if (STATE.prices[p.code] === undefined) STATE.prices[p.code] = p.defaultPrice;
 });
 
+// Regla de Alejandro (29 dic 2026): los presets NUNCA se quitan; si un estado llega sin ellos, se reponen solos.
+function asegurarPresets(){
+  if (!STATE.presets.find(p => p.nombre === 'Arq. Candelaria'))
+    STATE.presets.push({ id: STATE.presets.reduce((m,p)=>Math.max(m,p.id||0),0) + 1, nombre: 'Arq. Candelaria', utilidad: 44 });
+  if (!STATE.presets.find(p => p.nombre === 'Residencial Las Hadas'))
+    STATE.presets.push({ id: STATE.presets.reduce((m,p)=>Math.max(m,p.id||0),0) + 1, nombre: 'Residencial Las Hadas', utilidad: 38 });
+}
 // Migración: ajustar utilidades de presets antiguos si existen
 const candPreset = STATE.presets.find(p => p.nombre === 'Arq. Candelaria');
 if (candPreset && (candPreset.utilidad === 30 || candPreset.utilidad === 25)) candPreset.utilidad = 44;
 const hadasPreset = STATE.presets.find(p => p.nombre === 'Residencial Las Hadas');
 if (hadasPreset && (hadasPreset.utilidad === 25 || hadasPreset.utilidad === 30)) hadasPreset.utilidad = 38;
+asegurarPresets();
 
 // Precios: manda el Gestor de Precios (compra sin IVA); sobrescribe lo guardado.
 try {
@@ -4763,6 +4771,7 @@ function initFirebase(){
       if((v._ts||0) && (STATE._ts||0) && v._ts <= STATE._ts) return; // ya tenemos la última
       applyingRemote=true;
       Object.assign(STATE, v);
+      try{ asegurarPresets(); }catch(e){}
       try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); }catch(e){}
       try{ hardRefreshUI(); }catch(e){ try{ renderAll(); }catch(e2){} }
       markClean();
