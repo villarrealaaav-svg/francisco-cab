@@ -252,7 +252,7 @@ body.printing-report #reportPDF{display:block!important}
 /* Cristal tipo Finanzas (29 dic): pestanas y navegacion translucidas con desenfoque; sin fondos fotograficos todavia */
 .sb{background:rgba(26,43,73,.8);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
 </style>
-</head>
+<link rel="stylesheet" href="gama-visual.css?v=20261230"></head>
 <body>
 <div class="app" id="app">
 
@@ -1840,5 +1840,5 @@ async function exportarReportePDF(){
 <script type="application/json" id="gs-notas">
 {"version":"2026-12-18d","ultimoCambio":"2026-12-18 · AGRUPADO: cálculo por grupos/etapas sin expandir piezas, 3D solo representantes con instancias si son muchas, debounce y tope sano. Antes EN VIVO: editar medidas/pallets/vehiculos/orden recalcula solo y publica flete+config; pallets persisten y se comparten con Cuantificador, que recalcula sin entrar al 3D. Antes ESPEJO antifallo: editar medidas publica despiece source=cubicaje y el Cuantificador lo aplica (M18 incluido); flete 0 nunca sobrescribe. Publica costo flete total a gamasur_flete + Firebase gamasur/flete para el Cuantificador. Medidas de vehículos desbloqueables; lo último sobrescribe en localStorage gamasur_vehiculos y persiste al recargar. Despiece vacío sobrescribe medidas (sin paneles ocultos).","historial":["2026-12-18 vehículos editables con candado, despiece sobrescribe"],"ordenes":"Sobrescribir, no clonar. No cambiar diseño aprobado.","arquitectura":"HTML único; despiece gamasur_despiece + Firebase gamasur/despiece; vehículos gamasur_vehiculos","pendientes":["Login antes de uso público real"],"riesgos":["Firebase sin login"]}
 </script>
-</body>
+<script src="gama-visual.js?v=20261230"></script></body>
 </html>
