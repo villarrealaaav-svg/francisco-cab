@@ -25,7 +25,7 @@
    el SW: localStorage y Firebase quedan intactos; desregistrar el SW no
    borra datos de ninguna app. */
 const MODO_OFFLINE = false;
-const CACHE = 'francisco-cab-v15';
+const CACHE = 'francisco-cab-v16';
 const CORE=['./','./index.html','./negocios.html','./casa.html','./personal.html','./lienzo.html','./calculadoras.html','./pagos-negocio.html','./directorio.html','./gama-sur.html','./calendario-francisco.html','./calendario-esposa.html','./calendario-familiar.html','./clientes.html','./control-oficina.html','./cotizador-trabajos.html','./cotizacion-logistica.html','./cuantificador-amenidades.html','./benchmark-losas.html','./dashboard-proyectos.html','./logistica-3d.html','./precios.html','./administracion-hospital-zumaya.html','./formatos-hospital-zumaya.html','./formatos-hospital-zumaya-ver.html','./styles.css','./app.js','./modo-obra.js','./gamasur-img.js','./manifest.json','./manifest-francisco.json','./manifest-esposa.json','./manifest-calendario.json','./icon.svg'];
 if (MODO_OFFLINE){
   /* --- Modo sin conexion (DESACTIVADO): precache y respaldo en cache --- */
