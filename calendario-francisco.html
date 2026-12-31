@@ -574,7 +574,7 @@
 .panel-menu nav.tabs button{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
 .panel-menu nav.tabs button.activo{background:var(--verde);border-color:var(--verde);color:#fff}
 </style>
-<link rel="stylesheet" href="gama-visual.css?v=20261231b"></head>
+<link rel="stylesheet" href="gama-visual.css?v=20261231c"></head>
 <body>
 <div class="wrap">
   <main id="contenido"></main>
@@ -583,7 +583,7 @@
 </div>
 <button class="btn-menu-flotante" id="btn-menu" aria-label="Abrir menu de secciones" title="Secciones"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="fondo-menu" id="fondo-menu"></div>
-<aside class="panel-menu" id="panel-menu" aria-hidden="true">
+<aside class="panel-menu" id="panel-menu" aria-label="Secciones">
   <div class="panel-cab"><span>Secciones</span><button class="btn-cerrar-menu" id="btn-cerrar-menu" aria-label="Cerrar menu">&#10005;</button></div>
   <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
 </aside>
@@ -2295,7 +2295,7 @@ function abrirMenu(){
 }
 function cerrarMenu(){
   var p = document.getElementById('panel-menu');
-  if (p){ p.classList.remove('abierto'); p.setAttribute('aria-hidden', 'true'); }
+  if (p){ p.classList.remove('abierto'); p.removeAttribute('aria-hidden'); }
   var f = document.getElementById('fondo-menu');
   if (f) f.classList.remove('visible');
 }
