@@ -1667,7 +1667,9 @@ function computeFinancials() {
   const subtotalCliente = subtotalConUtilidad - descuentoMonto;
   // Flete/maniobra: enlazado al Cubicaje o manual ignorando cubicaje.
   const fc = STATE.config.fleteCubicaje;
-  const fleteEnlazado = STATE.config.fleteModo !== 'manual' && fc && Number(fc.total) > 0;
+  const _totalPzasReales = Object.values(groups).reduce((s,g)=>s+Array.from(g.lengths.values()).reduce((a,l)=>a+(Math.round(l.pzas)||0),0),0);
+  const fleteEnlazado = STATE.config.fleteModo !== 'manual' && fc && Number(fc.total) > 0
+    && _totalPzasReales > 0 && Number(fc.paneles||0) === _totalPzasReales;
   // ANTIFALLO: el flete jamas queda en blanco ni en 0 si existe un precio valido.
   const laborBase = fleteEnlazado ? Number(fc.total)
     : (STATE.config.fleteModo === 'manual' && Number(STATE.config.laborCost) > 0
@@ -3723,9 +3725,13 @@ function syncFleteUI() {
   const bCub = document.getElementById('btnFleteCubicaje');
   const fc = STATE.config.fleteCubicaje;
   // Manual en 0/blanco con registro de cubicaje: se re-enlaza solo, nunca queda en 0.
+  const _pzasSync = totalesPaneles(panelesDesdeGroups(aggregateAll())).totalPzas;
   if (STATE.config.fleteModo === 'manual' && !(Number(STATE.config.laborCost) > 0)
-      && fc && Number(fc.total) > 0) STATE.config.fleteModo = 'cubicaje';
-  const enlazado = STATE.config.fleteModo !== 'manual' && fc && Number(fc.total) > 0;
+      && fc && Number(fc.total) > 0 && _pzasSync > 0 && Number(fc.paneles||0) === _pzasSync) STATE.config.fleteModo = 'cubicaje';
+  const _pzasReales = (typeof totalesPaneles==='function' && typeof panelesDesdeGroups==='function')
+    ? totalesPaneles(panelesDesdeGroups(aggregateAll())).totalPzas : Number(fc&&fc.paneles||0);
+  const enlazado = STATE.config.fleteModo !== 'manual' && fc && Number(fc.total) > 0
+    && _pzasReales > 0 && Number(fc.paneles||0) === _pzasReales;
   if (enlazado) { STATE.config.laborCost = Number(fc.total); STATE.config.fleteUltimoValido = Number(fc.total); }
   if (inp) {
     inp.value = enlazado ? Number(fc.total)
@@ -3762,7 +3768,19 @@ function setFleteModo(modo) {
   if (modo === 'manual' && inp) { inp.focus(); inp.select(); }
 }
 function aplicarFleteCubicaje(payload) {
-  if (!payload || !(Number(payload.total) > 0)) return; // un 0 nunca sobrescribe un precio valido
+  if (!payload) return;
+  const _pzasReales = totalesPaneles(panelesDesdeGroups(aggregateAll())).totalPzas;
+  if (payload.sinPaneles || Number(payload.paneles||0) === 0) {
+    if (_pzasReales > 0) return; // limpieza vieja no borra flete con paneles cargados
+    if (STATE.config.fleteCubicaje || (STATE.config.fleteModo !== 'manual' && Number(STATE.config.laborCost) > 0)) {
+      STATE.config.fleteCubicaje = null;
+      if (STATE.config.fleteModo !== 'manual') STATE.config.laborCost = 0;
+      syncFleteUI(); persistLocal(); renderDocsOnly(); validarEspejo();
+    }
+    return;
+  }
+  if (!(Number(payload.total) > 0)) return; // un 0 nunca sobrescribe un precio valido
+  if (Number(payload.paneles||0) !== _pzasReales) return; // flete de otro conteo/proyecto: no pisa el espejo actual
   const prev = STATE.config.fleteCubicaje;
   if (prev && payload.ts && prev.ts && payload.ts < prev.ts) return; // registro viejo no pisa el actual
   const cambio = !prev || Number(prev.total) !== Number(payload.total)
@@ -4632,7 +4650,18 @@ function recalcularFleteEnVivo(){
       const sig = sigPaneles(paneles) + '|' + JSON.stringify(cfg);
       if (sig === _fleteCalcSig) return;
       const r = calcularCubicaje(paneles, cfg);
-      if (!r || !(r.total > 0)) return; // sin piezas no se inventa ni se borra el flete
+      if (!r || !(r.total > 0)) {
+        // Sin paneles reales el flete anterior es de otro conteo: se limpia,
+        // no queda ANTIFALLO falso (ej. 1438 contra 0).
+        _fleteCalcSig = sig;
+        const payload = { ts: Date.now(), source:'cuantificador', total:0, paneles:0, piezas:0, sinPaneles:true };
+        try { localStorage.setItem('gamasur_flete', JSON.stringify(payload)); } catch(e){}
+        if (typeof fireDb !== 'undefined' && fireDb && !applyingRemote)
+          fireDb.ref('gamasur/flete').set(payload).catch(() => {});
+        aplicarFleteCubicaje(payload);
+        validarEspejo();
+        return;
+      }
       _fleteCalcSig = sig;
       const payload = { ts: Date.now(), source:'cuantificador', sig, ...r };
       try { localStorage.setItem('gamasur_flete', JSON.stringify(payload)); } catch(e){}
@@ -4722,6 +4751,12 @@ function validarEspejo(){
   const _fc=STATE.config.fleteCubicaje;
   if(_fc && _fc.paneles && _fc.paneles!==t.totalPzas) dif.push('flete calculado con '+_fc.paneles+' paneles y hay '+t.totalPzas);
   if(_fc && _fc.sinColocar>0) dif.push(_fc.sinColocar+' piezas sin colocar en vehiculos');
+  if(t.totalPzas===0){
+    b.style.display='block';
+    b.style.background='#eff6ff'; b.style.border='1px solid #2563eb'; b.style.color='#1e3a8a';
+    b.innerHTML='ℹ️ <strong>Espejo sin paneles</strong> · carga paneles en el Cuantificador o en Cubicaje y el flete se calcula solo con los paneles reales.';
+    return true;
+  }
   const porTipo=PANEL_TYPES.filter(p=>t.porTipo[p.code].pzas>0)
     .map(p=>p.code+' '+t.porTipo[p.code].pzas+'pz/'+t.porTipo[p.code].ml.toFixed(2)+'ml').join(' · ')||'sin paneles';
   const hora=STATE.config.espejoTs?new Date(STATE.config.espejoTs).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
